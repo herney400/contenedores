@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Equipos de Computación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registro de Equipos de Computación</h1>
+        <form id="registroEquipoForm" action="#" method="post">
+            <label for="nombreEquipo">Nombre del Equipo:</label>
+            <input type="text" id="nombreEquipo" name="nombreEquipo" required>
+
+            <label for="tipoEquipo">Tipo de Equipo:</label>
+            <select id="tipoEquipo" name="tipoEquipo" required>
+                <option value="">-- Seleccione --</option>
+                <option value="laptop">Laptop</option>
+                <option value="desktop">Desktop</option>
+                <option value="servidor">Servidor</option>
+                <option value="tablet">Tablet</option>
+                <option value="otro">Otro</option>
+            </select>
+
+            <label for="numeroSerie">Número de Serie:</label>
+            <input type="text" id="numeroSerie" name="numeroSerie" required>
+
+            <label for="estado">Estado:</label>
+            <select id="estado" name="estado" required>
+                <option value="">-- Seleccione --</option>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+                <option value="en_reparacion">En reparación</option>
+                <option value="dado_de_baja">Dado de baja</option>
+            </select>
+
+            <label for="observaciones">Observaciones:</label>
+            <textarea id="observaciones" name="observaciones"></textarea>
+
+            <button type="submit" class="btn">Registrar Equipo</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registroEquipoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Equipo registrado con éxito!\n(En una aplicación real, los datos se enviarían a un servidor.)');
+            // Aquí normalmente enviarías los datos a un backend
+            this.reset();
+        });
+    </script>
+</body>
+</html>

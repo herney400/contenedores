@@ -1,0 +1,34 @@
+# docker-compose.yml
+services:
+  db:
+    image: postgres:15  #Utilizando la imagen oficial de postgressql 
+    environment:        #En el siguiente apartado de crean las variable de entorno para postgres
+      POSTGRES_DB: fintech  # se crea una base de datos llamada fintech
+      POSTGRES_USER: user   # se crea un usuario para la bd
+      POSTGRES_PASSWORD: pass #se crea una contrañsena para el usaurio
+    ports:
+      - "5432:5432"  #pueto del contenedor donde escucha postgres en este caso es el de mi maquina
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:   #servicio backend
+    build: ./backend  #construcción de la imagen docker desde el directorio  ./backend
+    ports:
+      - "3000:3000"   #exposición el puerto en este caso como es comun lo usaremos para la apide Nodejs
+    depends_on:       # se le informa que hay una dependencia y el backend espera a que el contenedor db esté iniciado antes de iniciarse
+      - db
+    environment:       # Creación de variables de entorno para conexión a la bd  
+      DB_HOST: db      # Conecta a traves del nombre del servicio
+      DB_USER: user
+      DB_PASS: pass
+      DB_NAME: fintech
+
+  frontend:             #tercer servicio el de frontend   
+    build: ./frontend    #construcción de la imagen docker desde el directorio  ./frontend
+    ports:              # Exposición del puerto 80 para acceder por localhost
+      - "80:80"
+    depends_on:         #se crea dependencia para que el servicio backend esté listo
+      - backend
+
+volumes:
+  postgres_data:
